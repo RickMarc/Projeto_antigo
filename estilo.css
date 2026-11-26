@@ -1,0 +1,466 @@
+:root{
+    --blue: #0F1D24;
+    --gold: #EAB66E;
+    --maintext: #F4EFE6;
+    --darktext:#1A242B;
+    --terra: #C9593B;
+}
+
+
+*, *::before, *::after{
+    box-sizing: border-box;
+}
+
+html{
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 10rem;
+}
+
+body{
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.6rem;
+    line-height: 1.6;
+    margin: 0;
+    background-color: #F6F1E7;
+    color: var(--darktext);
+    
+}
+
+h1, h2, h3{
+    font-family: 'Playfair Display', serif;
+}
+
+
+
+.header{
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: rgba(246, 241, 231, 0.95);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    padding: 0.8rem 0;
+}
+
+.header-img{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.7rem;
+    padding: 0 1.6rem;
+}
+
+.header-img h1{
+    margin: 0.4rem 0;
+    font-size: 2.6rem;
+}
+
+.header-img img{
+    width: 50px;
+    height: 50px;
+}
+
+/* hamburguer menu */
+
+.header-menu{
+    text-align: center;
+}
+
+.header-menu ul{
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+
+.header-menu li{
+    border: .5px solid black;
+    background-color: rgba(24, 51, 65, 0.904);
+    list-style-type: none;
+    padding: .5rem;
+}
+
+.header-menu li a{
+    text-decoration: none;
+    color: aliceblue;
+    font-size: 1.5rem;
+}
+
+.header-menu li:hover{
+    background-color: rgba(16, 34, 43, 0.904);
+}
+
+.hamburguer {
+    display: none;
+}
+
+.header-menu label {
+    display: inline-block;
+    width: 30px;
+    height: 25px;
+    position: relative;
+    cursor: pointer;
+    
+}
+
+.header-menu label span,
+.header-menu label span::before,
+.header-menu label span::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #333;
+    position: absolute;
+    transition: all 0.3s ease;
+    
+}
+
+.header-menu label span { top: 11px; }
+.header-menu label span::before { top: -8px; }
+.header-menu label span::after { top: 8px; }
+
+
+.hamburguer:checked + label span {
+    background-color: transparent;
+}
+.hamburguer:checked + label span::before {
+    transform: rotate(45deg);
+    top: 0;
+}
+.hamburguer:checked + label span::after {
+    transform: rotate(-45deg);
+    top: 0;
+}
+
+.hamburguer:checked ~ ul {
+    display: block;
+}
+
+/* fim hambúrguer menu */
+
+.hero-banner{
+    margin-top: 2rem;
+    padding: 0 1.6rem;
+    text-align: center;
+    color: var(--darktext);
+}
+
+
+.hero-btn{
+    margin: 2rem 0;
+}
+.hero-btn a{
+    display: inline-block;
+    text-decoration: none;
+    color: var(--gold);
+    padding: .8rem 1.4rem;
+    border-radius: 5px;
+    background-color: #2a5469;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 1.4rem;
+}
+
+.main{
+    margin-top: 5rem;
+    padding: 0 1.6rem;
+}
+
+.main h2{
+    text-align: center;
+}
+
+.card{
+    text-align: center;
+    margin-bottom: 4rem;
+}
+.cards img{
+    width: 100%;
+    max-width: 35rem;
+    height: auto;
+}
+
+.cards a{
+    display: inline-block;
+    text-decoration: none;
+    color: var(--gold);
+    padding: .8rem 1.4rem;
+    border-radius: 5px;
+    background-color: #2a5469;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 1.4rem;
+}
+
+.btn{
+    margin-top: 2rem;
+}
+
+.about{
+    text-align: center;
+}
+
+.aboutImg img{
+    width: 100%;
+    max-width: 35rem;
+    height: auto;
+}
+
+.guid{
+    margin-top: 5rem;
+}
+
+.guid img{
+    width: 100%;
+    max-width: 25rem;
+    height: auto;
+}
+
+.guidImg{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.textguid{
+    text-align: center;
+}
+
+.textguid .btn-lista{
+    display: inline-block;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--gold);
+    padding: .8rem 1.4rem;
+    border-radius: 5px;
+    font-size: 1.4rem;
+    background-color: #2a5469;
+    font-weight: bold;
+}
+
+.items{
+    display: none;
+}
+
+.equipamentos-estacao{
+    display: none;
+    margin-top: 2rem;
+}
+
+.items:checked ~ .equipamentos-estacao{
+    display: block;
+}
+
+.equipamentos-estacao table{
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin-top: 2rem;
+}
+
+.equipamentos-estacao th,
+.equipamentos-estacao td{
+    border: 1px solid var(--darktext);
+    padding: 1rem 1.4rem;
+    text-align: left;
+}
+
+.equipamentos-estacao thead th{
+    background-color: #2a5469;
+    color: var(--gold);
+}
+
+.employees{
+    margin-top: 5rem;
+    text-align: center;
+}
+
+
+.employees h4{
+    text-align: center;
+    color: #1a242bc2;
+
+}
+
+.card-employees img{
+    border-radius: 50px;
+     box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.4);
+}
+
+footer{
+    background-color: var(--blue);
+    color: white;
+    text-align: center;
+    padding: 4rem 1.6rem;
+    overflow-wrap: break-word;
+}
+
+
+#teste{
+    text-decoration: none;
+    color:white
+}
+
+@media screen and (min-width:800px){
+    .cards{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-top: 4rem;
+        margin-bottom: 4rem;
+    }
+
+    .hero {
+    background-image: linear-gradient(rgba(15, 29, 36, 0.45), rgba(15, 29, 36, 0.45)),
+                      url('imagens/hero/hero-montanha.jpg');
+    background-size: cover;
+    background-position: center;
+    padding: 10rem 1.6rem;
+}
+
+.hero-banner {
+    color: var(--maintext);
+}
+
+
+    .aboutImg{
+        display: flex;
+        gap: 1.4rem;
+    }
+
+    .aboutImg img{
+        width: 40rem;
+        height: 30rem;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+
+    .aboutText{
+        font-size: 1.2rem;
+        text-align: left;
+    }
+
+    .aboutText h2{
+        text-align: left;
+    }
+
+    .guidImg img{
+        display: none;
+    }
+
+
+    .equipamentos-estacao{
+        text-align: center;
+    }
+
+    .equipamentos-estacao ul{
+        list-style-type: none;
+        padding: 0;
+    }
+
+    .equipamentos-estacao table{
+        display: table;
+        width: auto;
+        max-width: 100rem;
+        margin: 2.4rem auto;
+    }
+
+      
+
+
+
+}
+
+@media screen and (min-width:1280px){
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 4rem;
+    }
+
+    .header-menu label {
+        display: none;
+    }
+
+    .header-menu ul {
+        position: static;
+        width: auto;
+        display: flex;
+        gap: 2.4rem;
+        margin: 0;
+    }
+
+    .header-menu li,
+    .header-menu li:hover {
+        background-color: transparent;
+        border: none;
+        padding: 0;
+    }
+
+    .header-menu li a {
+        color: var(--darktext);
+        font-weight: 600;
+    }
+
+    .header-menu li a:hover {
+        color: var(--terra);
+    }
+
+
+    
+
+    .cards{
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: 4rem;
+        margin-bottom: 0;
+        gap: 2rem;
+
+    }
+
+    .card{
+        transition: transform .3s ease-in-out;
+    }
+
+    .card:hover {
+        transform: scale(1.02);
+    }
+
+    .aboutImg{
+        margin-top: 5rem;
+        justify-content: center;
+        gap: 4rem;
+    }
+
+    .aboutImg img{
+        width: 55rem;
+        max-width: 100%;
+        height: 36rem;
+        border-radius: 6px;
+    }
+
+    .aboutText{
+        font-size: 1.7rem;
+        text-align: left;
+        width: 100rem;
+    }
+
+    .employees-container{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+
+
+
+}
